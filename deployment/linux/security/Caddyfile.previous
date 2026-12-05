@@ -1,0 +1,13 @@
+{
+    # Only the HTTPS virtual host below forwards requests to the application.
+    admin 127.0.0.1:2019
+}
+
+vps73354.publiccloud.com.br {
+    encode gzip
+    header -Server
+    reverse_proxy 127.0.0.1:8080 {
+        header_up X-Forwarded-Host vps73354.publiccloud.com.br
+        header_up X-Forwarded-Proto https
+    }
+}

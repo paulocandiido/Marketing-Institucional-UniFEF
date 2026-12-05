@@ -1,0 +1,114 @@
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Isolated local demonstration runtime, database and logs
+.local/
+
+# Local configuration. Only the three reviewed, empty templates are publishable.
+.env*
+*.env
+*.env.*
+!/.env.example
+!/deployment/windows/.env.example
+!/deployment/recovery-mail.env.example
+
+# Private credentials, SSH identities, key stores and recovery material
+.ssh/
+.aws/
+.gnupg/
+secrets/
+credentials/
+credentials.json
+client_secret*.json
+service-account*.json
+MKOP_*_PASSWORD
+MKOP_*_SECRET
+MKOP_*_KEY
+MKOP_*_TOKEN
+id_rsa*
+id_dsa*
+id_ecdsa*
+id_ed25519*
+*.key
+*.pem
+*.ppk
+*.pfx
+*.p12
+*.jks
+*.keystore
+*.kdbx
+*.dpapi*
+secrets.xml
+mfa-key.xml
+test-operator.xml
+ssh-auth.json
+known_hosts*
+.pgpass
+pgpass.conf
+.netrc
+_netrc
+.npmrc
+settings-security.xml
+
+# Database copies, deployable packages, runtime output and developer tools
+backup/
+backups/
+*.dump
+*.backup
+*.bak
+*.sql.gz
+*.sqlite*
+*.log
+*.zip
+*.tgz
+*.tar
+*.tar.gz
+*.7z
+*.class
+*.jar
+*.war
+node_modules/
+coverage/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# The root project journal contains the history of the actual installation.
+/AGENTS.md

@@ -1,0 +1,41 @@
+{
+    # Only the HTTPS virtual host below forwards requests to the application.
+    admin 127.0.0.1:2019
+    servers {
+        max_header_size 32KB
+        timeouts {
+            read_header 10s
+            read_body 30m
+            write 30m
+            idle 2m
+        }
+    }
+}
+
+vps73354.publiccloud.com.br {
+    request_body {
+        max_size 1005000000
+    }
+    log {
+        output file /var/log/caddy/unifef-access.log {
+            roll_size 10MiB
+            roll_keep 5
+            roll_keep_for 168h
+        }
+        format filter {
+            wrap json
+            fields {
+                request>uri delete
+                request>headers delete
+                resp_headers delete
+                user_id delete
+            }
+        }
+    }
+    encode gzip
+    header -Server
+    reverse_proxy 127.0.0.1:8080 {
+        header_up X-Forwarded-Host vps73354.publiccloud.com.br
+        header_up X-Forwarded-Proto https
+    }
+}

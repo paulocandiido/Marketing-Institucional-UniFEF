@@ -1,0 +1,42 @@
+[Unit]
+Description=UniFEF Comunica - apresentacao autenticada
+After=network.target postgresql@17-main.service
+Requires=postgresql@17-main.service
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=unifef-preview
+Group=unifef-preview
+WorkingDirectory=/var/lib/unifef-comunica
+StateDirectory=unifef-comunica
+StateDirectoryMode=0700
+EnvironmentFile=/etc/unifef-comunica/runtime.env
+Environment=SPRING_CONFIG_IMPORT=configtree:%d/
+LoadCredential=MKOP_DB_PASSWORD:/etc/unifef-comunica/credentials/MKOP_DB_PASSWORD
+LoadCredential=MKOP_MFA_ENCRYPTION_KEY:/etc/unifef-comunica/credentials/MKOP_MFA_ENCRYPTION_KEY
+ExecStart=/usr/lib/jvm/temurin-17-jdk-amd64/bin/java -Xms128m -Xmx768m -XX:MaxMetaspaceSize=256m -XX:+ExitOnOutOfMemoryError -jar /opt/unifef-comunica/mkoperation.jar
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=60
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+LimitCORE=0
+MemoryMax=1536M
+TasksMax=256
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

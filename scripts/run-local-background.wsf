@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<job id="LocalBackground">
+  <script language="JScript"><![CDATA[
+// The GUI script host starts PowerShell hidden, before a console can appear.
+// Only these two local jobs and instances are accepted; no arbitrary commands.
+if (WScript.Arguments.length !== 2) WScript.Quit(2);
+var job = WScript.Arguments.Item(0);
+var instance = WScript.Arguments.Item(1);
+if (instance !== "demo" && instance !== "instagram-lab") WScript.Quit(2);
+var script;
+if (job === "monitor") script = "check-local-availability.ps1";
+else if (job === "backup") script = "run-maintenance-backup.ps1";
+else WScript.Quit(2);
+try {
+    var files = new ActiveXObject("Scripting.FileSystemObject");
+    var shell = new ActiveXObject("WScript.Shell");
+    var folder = files.GetParentFolderName(WScript.ScriptFullName);
+    var target = files.BuildPath(folder, script);
+    var powershell = files.BuildPath(shell.ExpandEnvironmentStrings("%SystemRoot%"),
+        "System32\\WindowsPowerShell\\v1.0\\powershell.exe");
+    if (!files.FileExists(target) || !files.FileExists(powershell)) WScript.Quit(3);
+    var command = '"' + powershell + '" -NoProfile -NonInteractive -WindowStyle Hidden -File "'
+        + target + '" -Instance ' + instance;
+    if (job === "backup") command += " -VerifyRestore";
+    // Wait and return the actual script status to Task Scheduler, including failure.
+    var result = shell.Run(command, 0, true);
+    WScript.Quit(result);
+} catch (error) {
+    // Never show a dialog or expose script output, paths or credentials.
+    WScript.Quit(3);
+}
+  ]]></script>
+</job>

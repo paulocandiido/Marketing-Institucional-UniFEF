@@ -1,0 +1,11 @@
+{
+  "id":"/", "name":"UniFEF Comunica", "short_name":"UniFEF Comunica",
+  "description":"Gestão de publicações", "lang":"pt-BR",
+  "start_url":"/", "scope":"/", "display":"standalone",
+  "background_color":"#f3f8f7", "theme_color":"#008d82",
+  "icons":[{"src":"/assets/brand/unifef-app-icon.svg","sizes":"192x192","type":"image/svg+xml","purpose":"any"},{"src":"/assets/brand/unifef-app-icon.svg","sizes":"512x512","type":"image/svg+xml","purpose":"any"}],
+  "share_target":{
+    "action":"/share-inbox", "method":"POST", "enctype":"multipart/form-data",
+    "params":{"title":"title","text":"text","files":[{"name":"files","accept":["image/png","image/jpeg","video/mp4","video/quicktime","video/x-m4v","video/x-msvideo","video/x-matroska","video/webm","video/x-ms-wmv",".png",".jpg",".jpeg",".mp4",".mov",".m4v",".avi",".mkv",".webm",".wmv"]}]}
+  }
+}
