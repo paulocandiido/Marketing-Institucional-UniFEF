@@ -1,2 +1,8 @@
 /mvnw text eol=lf
 *.cmd text eol=crlf
+
+# Exclui scripts operacionais e de build das estatísticas de linguagens do GitHub.
+/scripts/** -linguist-detectable
+/deployment/** -linguist-detectable
+/mvnw -linguist-detectable
+/mvnw.cmd -linguist-detectable
