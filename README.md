@@ -3,7 +3,7 @@ Gestão de publicações
 
 Criei o UniFEF Comunica para reunir, em um só lugar, os pedidos de divulgação dos cursos, a revisão do material e o agendamento de publicações no Instagram. A equipe de Marketing consegue acompanhar a mesma publicação em vários perfis sem precisar das senhas dessas contas.
 
-Este é um projeto pessoal e independente. O UniFEF Comunica não é um sistema oficial da Fundação Educacional de Fernandópolis (FEF/UniFEF).
+*Este é um projeto pessoal e independente. O UniFEF Comunica não é um sistema oficial da Fundação Educacional de Fernandópolis (FEF/UniFEF).*
 
 Funcionalidades:
 - Solicitações de divulgação. A Coordenação envia o material, indica os perfis em que deseja divulgá-lo e acompanha o andamento do pedido.
