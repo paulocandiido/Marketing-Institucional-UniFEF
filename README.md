@@ -26,7 +26,7 @@ O Spring Boot serve a interface e a API na mesma aplicação. Depois do login, a
 
 O PostgreSQL armazena o conteúdo, as decisões de aprovação e o resultado de cada destino. Isso permite, por exemplo, identificar o curso em que um envio falhou mesmo quando os demais perfis já receberam a publicação.
 
-Na demonstração local, os envios aparecem como simulados e geram recibos locais. O envio real depende de uma integração habilitada e de autorização para a conta de destino. [Conexão com o Instagram](docs/instagram-connection.md)
+Na demonstração local, os envios aparecem como simulados e geram recibos locais. O envio real depende de uma integração habilitada e de autorização para a conta de destino. 
 
 API REST
 As principais rotas do fluxo de publicação respeitam as permissões da sessão e o vínculo da pessoa com os cursos.
