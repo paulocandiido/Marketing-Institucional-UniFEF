@@ -1,4 +1,5 @@
 UniFEF Comunica
+
 Gestão de publicações
 
 Criei o UniFEF Comunica para reunir, em um só lugar, os pedidos de divulgação dos cursos, a revisão do material e o agendamento de publicações no Instagram. A equipe de Marketing consegue acompanhar a mesma publicação em vários perfis sem precisar das senhas dessas contas.
